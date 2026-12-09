@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #f7f2ec; color: #2a2320; font-family: 'Jost', system-ui, sans-serif; text-wrap: pretty; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+a:hover { color: #e2673e; }
+*:focus-visible { outline: 2px solid #e2673e; outline-offset: 3px; }
+</style>
+</helmet>
+<dc-import name="Site Header" active="" hint-size="100%,84px" style="position: sticky; top: 0; z-index: 20; display: block;"></dc-import>
+
+<div style="background: #e2673e; color: #fff; font-size: 13px; letter-spacing: 0.12em; font-weight: 600;">
+  <div style="max-width: 1320px; margin: 0 auto; padding: 10px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;">
+    <span>PLACEHOLDER · FUNNEL PAGE {{ f.num }} OF 10</span>
+    <a href="Site%20Map.dc.html" style="color: #fff; text-decoration: none;" style-hover="text-decoration: underline;">SEE THE SITE MAP →</a>
+  </div>
+</div>
+
+<header style="background: #2a2320; color: #f7f2ec;">
+  <div style="max-width: 1320px; margin: 0 auto; padding: clamp(56px, 7vw, 104px) clamp(20px, 4vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 48px; align-items: end;">
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      <span style="font-size: 13px; letter-spacing: 0.2em; color: #f29a78; font-weight: 600;">{{ f.eyebrow }}</span>
+      <h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(44px, 5.4vw, 80px); line-height: 0.98; letter-spacing: -0.015em;">{{ f.title }}</h1>
+      <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(22px, 2vw, 28px); line-height: 1.3;">{{ f.lead }}</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <a href="{{ f.ctaHref }}" style="background: #e2673e; color: #fff; text-decoration: none; font-weight: 500; font-size: 16px; height: 52px; padding: 0 26px; display: flex; align-items: center;" style-hover="background: #c9542e; color: #fff;">{{ f.cta }}</a>
+        <a href="tel:6195168166" style="border: 1px solid #f7f2ec; color: #f7f2ec; text-decoration: none; font-weight: 500; font-size: 16px; height: 52px; padding: 0 24px; display: flex; align-items: center;" style-hover="background: #f7f2ec; color: #2a2320;">619-516-8166</a>
+      </div>
+    </div>
+    <div style="border: 1px solid #54473f; display: grid; grid-template-columns: 1fr 1fr;">
+      <div style="padding: 20px; border-right: 1px solid #54473f; display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; letter-spacing: 0.18em; color: #bfb2a6;">VISITORS COME FROM</span><span style="font-size: 17px; line-height: 25px;">{{ f.source }}</span></div>
+      <div style="padding: 20px; display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; letter-spacing: 0.18em; color: #bfb2a6;">ONE ACTION</span><span style="font-size: 17px; line-height: 25px;">{{ f.action }}</span></div>
+    </div>
+  </div>
+</header>
+
+<section style="max-width: 1320px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 48px);">
+  <span style="display: block; font-size: 13px; letter-spacing: 0.2em; color: #e2673e; font-weight: 600; margin-bottom: 14px;">WHAT GOES ON THIS PAGE</span>
+  <h2 style="margin: 0 0 32px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(36px, 3.8vw, 52px); line-height: 1;">Sections to build</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px;">
+    <sc-for list="{{ f.blocks }}" as="b" hint-placeholder-count="4">
+      <div style="border: 2px dashed #e2673e; padding: 24px; display: flex; flex-direction: column; gap: 10px; min-height: 150px; background: #fbf8f4;">
+        <span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 30px; line-height: 1; color: #e2673e;">{{ b.num }}</span>
+        <span style="font-weight: 600; font-size: 18px;">{{ b.title }}</span>
+        <span style="font-size: 15px; line-height: 24px; color: #54473f;">{{ b.copy }}</span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section style="border-top: 1px solid #e2d8cd;">
+  <div style="max-width: 1320px; margin: 0 auto; padding: clamp(40px, 5vw, 64px) clamp(20px, 4vw, 48px);">
+    <span style="display: block; font-size: 13px; letter-spacing: 0.2em; color: #6f625a; font-weight: 600; margin-bottom: 18px;">OTHER FUNNEL PAGES</span>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1px; background: #d6cabe; border: 1px solid #d6cabe;">
+      <sc-for list="{{ others }}" as="o" hint-placeholder-count="9">
+        <a href="{{ o.href }}" style="background: #f7f2ec; padding: 18px 20px; text-decoration: none; display: flex; gap: 12px; align-items: baseline;" style-hover="background: #fff;"><span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: #e2673e;">{{ o.num }}</span><span style="font-size: 16px; font-weight: 500;">{{ o.title }}</span></a>
+      </sc-for>
+    </div>
+  </div>
+</section>
+<div aria-hidden="true" style="height: clamp(42px, 10.6vw, 140px); background: linear-gradient(180deg, #f7f2ec, #1f1a17);"></div>
+<dc-import name="Site Footer" hint-size="100%,360px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const RO = 'Reach%20Out.dc.html';
+const FUNNELS = [
+  ['too-late', 'Am I too late?', 'DEADLINE CHECK', 'Is it too late to do something?', 'Four quiet questions. A plain answer. No name needed.', 'Google search, YouTube', 'A private call', 'Talk privately', RO,
+    [['The four questions', 'Age at the time, year it happened, type of place, state. One question per screen, a back button, no personal details.'], ['Your answer', 'Plain-language result: likely still time, possibly, or talk to us. Reviewed by Jessica for current California law.'], ['Jessica explains', '60-second video on why deadlines are often longer than people think.'], ['Gentle next step', 'First-name form and the phone number. Legal disclaimer underneath.']]],
+  ['ads', 'Institution ad landings', 'FOR PAID CAMPAIGNS', 'Abused at a school, church or facility?', 'You are not the only one, and they can be held responsible.', 'Google Ads, one page per campaign', 'First-name form or call', 'Talk privately', RO,
+    [['Headline matches the ad', 'One version each for schools, faith, medical, rideshare, hotels. Swapped by the campaign link.'], ['One result', 'The strongest matching result, with disclaimer.'], ['Short video', 'Jessica, 30 to 60 seconds, speaking to that situation.'], ['Form above the fold', 'First name and a safe way to reach you. No menu on this page.']]],
+  ['prison', 'Prison & detention survivors', 'FCI DUBLIN · PRISONS · JAILS', 'Abused while in custody?', 'Jessica helped secure $116M for FCI Dublin survivors.', 'Press, advocates, family members', 'Family contact form', 'Contact us for a loved one', RO,
+    [['The FCI Dublin result', 'What happened, what was won, with disclaimer.'], ['Reaching us from inside', 'Legal mail address, how calls work, what to write.'], ['For family', 'How to contact the firm on someone\u2019s behalf.'], ['Rights in custody', 'Short plain-language explainer, linked to Know your rights.']]],
+  ['links', 'Link-in-bio', 'FROM INSTAGRAM & YOUTUBE', 'Hi, I\u2019m Jessica.', 'Everything from my posts, in one place.', 'Instagram, YouTube, TikTok bio link', 'Tap to library or call', 'Free self-care videos', 'Heal%20and%20Learn.dc.html#self-care',
+    [['Latest video', 'Newest YouTube or Reel, updated each week.'], ['Big buttons', 'Self-care videos · Am I too late? · Talk privately · Call.'], ['Tracked links', 'Each platform gets its own tagged link so the firm sees which one brings cases.'], ['Mobile first', 'Designed for a phone screen; Quick exit stays on.']]],
+  ['guide', 'Free healing guide', 'FREE · WITH SIRONA HEALING CENTER', '30 days of grounding.', 'One small practice a day, sent quietly to your inbox.', 'Heal and Learn, social posts', 'Email sign-up', 'Send me the guide', RO,
+    [['Sign-up', 'Email only. Neutral sender name so it is safe in a shared inbox.'], ['Privacy promise', 'Unsubscribe anytime; nothing is shared; what the emails will look like.'], ['Preview', 'Day 1 practice, so people see what they are signing up for.'], ['Follow-up notes', 'After the 30 days, a monthly note from Jessica with a soft invitation to talk.']]],
+  ['loved-ones', 'Someone I love told me', 'FOR PARENTS, PARTNERS & FRIENDS', 'Someone you love told you.', 'What to say, what not to say, and how we can help.', 'Google, Facebook', 'Call on their behalf', 'Talk to us about it', RO,
+    [['First words', 'What helps in the first conversation, and what to avoid.'], ['Their pace', 'Why the decision stays with the survivor.'], ['Taking care of you', 'Support for the person who is supporting.'], ['How to reach us together', 'Call with them, or call first on their behalf.']]],
+  ['thank-you', 'Thank-you page', 'AFTER ANY FORM', 'Thank you. You did something brave.', 'Here is exactly what happens next.', 'Every form on the site', 'Reassurance while they wait', 'Watch a grounding video', 'Heal%20and%20Learn.dc.html#self-care',
+    [['Who will reach out', 'Name and photo of the Survivor Advocate.'], ['When and how', 'Timeframe, and how they will identify themselves on the phone or by text.'], ['While you wait', 'One grounding video from the self-care library.'], ['If it is urgent', '988 and the national hotline.']]],
+  ['co-counsel', 'Co-counsel for attorneys', 'FOR ATTORNEYS · LINKEDIN', 'Trauma-informed co-counsel for your survivor clients.', 'You keep the relationship. We carry the case.', 'LinkedIn, AAJ, CASD, talks', 'Book a 15-minute call', 'Book a call', 'Attorneys.dc.html',
+    [['Results', 'Verdicts and settlements most relevant to referring attorneys.'], ['How the handoff works', 'Steps, timing, who the client talks to.'], ['Fee sharing', 'Plain summary with the required rule language.'], ['Booking', 'Calendar link for a 15-minute call.']]],
+  ['espanol', 'Spanish ad landings', 'EN ESPAÑOL', '¿Le pasó en una escuela, iglesia o trabajo?', 'Hable en privado, en español.', 'Spanish Google Ads', 'Llamada privada', 'Hablar en privado', 'Espanol.dc.html',
+    [['Traducción real', 'Versiones de las páginas 01 y 02 revisadas por un hablante nativo.'], ['Contacto en español', 'Nombre y foto de la persona que contesta.'], ['Formulario', 'Solo nombre y una forma segura de contacto.'], ['Video', 'Mensaje corto con subtítulos en español.']]],
+  ['results', 'Results', 'VERDICTS & SETTLEMENTS', 'Results for survivors.', 'Every case is different. These show what is possible.', 'Every page links here for proof', 'Trust, then talk', 'Talk privately', RO,
+    [['Headline results', '$116M FCI Dublin and the largest single-plaintiff school case.'], ['By case type', 'Schools, faith, medical, workplace, custody, with year.'], ['Client words', 'Written or video stories, with permission.'], ['Disclaimer', 'Required language that past results do not guarantee future outcomes.']]],
+];
+class Component extends DCLogic {
+  state = { id: 'too-late' };
+  componentDidMount() {
+    const q = new URLSearchParams(window.location.search).get('f') || window.location.hash.replace('#', '');
+    if (q) this.setState({ id: q });
+  }
+  renderVals() {
+    const list = FUNNELS.map((x, i) => ({ key: x[0], num: String(i + 1).padStart(2, '0'), name: x[1], eyebrow: x[2], title: x[3], lead: x[4], source: x[5], action: x[6], cta: x[7], ctaHref: x[8], blocks: x[9].map((b, j) => ({ num: String(j + 1).padStart(2, '0'), title: b[0], copy: b[1] })) }));
+    const f = list.find(x => x.key === this.state.id) || list[0];
+    return {
+      f,
+      others: list.filter(x => x.key !== f.key).map(x => ({ num: x.num, title: x.name, href: 'Get%20Started.dc.html?f=' + x.key })),
+    };
+  }
+}
+</script>
+</body>
+</html>
