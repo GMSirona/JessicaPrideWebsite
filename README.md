@@ -31,6 +31,7 @@ npx vercel --prod
 | Reach Out.dc.html | Private contact form + safe browsing tips |
 | Attorneys.dc.html | Attorney referral / co-counsel + referral form |
 | Espanol.dc.html | Spanish landing + form + FAQ |
+| Am I Too Late.dc.html | Funnel 01, live: sorts visitors into 4 lanes (survivor, loved one, self-care, question). Add `?demo=1` to show the behind-the-scenes panel |
 | Site Map.dc.html | Visual map of every page, linked |
 | Get Started.dc.html | Placeholder template for the 10 funnel pages: `?f=too-late`, `ads`, `prison`, `links`, `guide`, `loved-ones`, `thank-you`, `co-counsel`, `espanol`, `results` |
 | Site Header.dc.html / Site Footer.dc.html | Shared header and footer, loaded by every page |

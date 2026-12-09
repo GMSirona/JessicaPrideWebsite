@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #f7f2ec; color: #2a2320; font-family: 'Jost', system-ui, sans-serif; text-wrap: pretty; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+a:hover { color: #e2673e; }
+*:focus-visible { outline: 2px solid #e2673e; outline-offset: 3px; }
+input, textarea { font-family: inherit; }
+</style>
+</helmet>
+
+<header style="position: sticky; top: 0; z-index: 30; background: rgba(247,242,236,0.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #e2d8cd;">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 10px clamp(16px, 4vw, 40px); display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+    <a href="Survivor%20Lawyer%20Home%20v2.dc.html" aria-label="Jessica Pride, home" style="display: flex; align-items: center;"><img src="assets/logo-coral-script.png" alt="Jessica Pride" style="display: block; height: 44px; width: 124px; object-fit: contain;"></a>
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <a href="tel:6195168166" style="text-decoration: none; font-weight: 600; font-size: 15px; height: 40px; padding: 0 16px; display: flex; align-items: center; border: 1px solid #2a2320; border-radius: 99px;" style-hover="background: #2a2320; color: #f7f2ec;">619-516-8166</a>
+      <button type="button" onClick="{{ quickExit }}" style="all: unset; cursor: pointer; background: #c8102e; color: #fff; font-weight: 600; font-size: 12px; letter-spacing: 0.12em; height: 40px; padding: 0 16px; display: flex; align-items: center; gap: 8px; border-radius: 99px;" style-hover="background: #a50d26;">QUICK EXIT <span style="font-weight: 400; opacity: 0.8; letter-spacing: 0.04em;">Esc</span></button>
+    </div>
+  </div>
+</header>
+
+<sc-if value="{{ showDanger }}" hint-placeholder-val="{{ false }}">
+  <div role="alert" style="background: #2a2320; color: #f7f2ec;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 14px clamp(16px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; font-size: 16px;">
+      <strong style="color: #f29a78;">If you're in danger right now:</strong>
+      <a href="tel:911" style="color: #fff; font-weight: 600;">Call 911</a>
+      <a href="tel:988" style="color: #fff; font-weight: 600;">988 crisis line</a>
+      <a href="tel:18006564673" style="color: #fff; font-weight: 600;">800-656-4673 (RAINN)</a>
+    </div>
+  </div>
+</sc-if>
+
+<main style="max-width: 1240px; margin: 0 auto; padding: clamp(32px, 5vw, 72px) clamp(16px, 4vw, 40px) clamp(56px, 7vw, 96px); display: grid; grid-template-columns: {{ gridCols }}; gap: clamp(24px, 3vw, 48px); align-items: start;">
+<div style="display: flex; flex-direction: column; gap: 28px; min-width: 0; max-width: 760px;">
+
+  <sc-if value="{{ isStart }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <span style="font-size: 13px; letter-spacing: 0.2em; color: #c9542e; font-weight: 600;">FREE · PRIVATE · NO NAME NEEDED</span>
+      <h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(46px, 6vw, 80px); line-height: 0.96; letter-spacing: -0.015em;">Is it too late to do something?</h1>
+      <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.3; color: #54473f;">Most survivors have more time than they think. A few quiet questions, a plain answer, and you decide what happens next.</p>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isQuestion }}" hint-placeholder-val="{{ true }}">
+    <section style="background: #fff; border: 1px solid #e2d8cd; padding: clamp(22px, 3.4vw, 40px); display: flex; flex-direction: column; gap: 22px; box-shadow: 0 18px 40px -28px rgba(42,35,32,0.35);">
+      <sc-if value="{{ showProgress }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; justify-content: space-between; font-size: 13px; letter-spacing: 0.12em; color: #6f625a;"><span>STEP {{ stepNum }} OF {{ stepTotal }}</span><span>About a minute</span></div>
+          <div style="height: 4px; background: #efe7de;"><div style="height: 4px; width: {{ progress }}; background: #e2673e; transition: width 0.4s ease;"></div></div>
+        </div>
+      </sc-if>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.05;">{{ q.title }}</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 26px; color: #6f625a;">{{ q.sub }}</p>
+      </div>
+      <div style="display: grid; grid-template-columns: {{ q.cols }}; gap: 10px;">
+        <sc-for list="{{ q.options }}" as="o" hint-placeholder-count="4">
+          <button type="button" onClick="{{ o.pick }}" style="all: unset; box-sizing: border-box; cursor: pointer; min-height: 60px; padding: 16px 20px; border: 1px solid #d6cabe; background: #fbf8f4; display: flex; align-items: center; justify-content: space-between; gap: 14px; transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;" style-hover="border-color: #e2673e; background: #fff; transform: translateY(-1px);">
+            <span style="display: flex; flex-direction: column; gap: 3px;"><span style="font-size: 17px; font-weight: 500; line-height: 1.3;">{{ o.label }}</span><span style="font-size: 14px; line-height: 20px; color: #6f625a;">{{ o.sub }}</span></span>
+            <span aria-hidden="true" style="color: #e2673e; font-size: 20px;">→</span>
+          </button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{ back }}" style="all: unset; cursor: pointer; align-self: flex-start; font-size: 15px; color: #6f625a; padding: 6px 0;" style-hover="color: #e2673e;">← Back</button>
+      </sc-if>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isResult }}" hint-placeholder-val="{{ false }}">
+    <section style="display: flex; flex-direction: column; gap: 24px;">
+      <span style="align-self: flex-start; background: {{ r.badgeBg }}; color: #fff; font-size: 13px; letter-spacing: 0.16em; font-weight: 600; padding: 8px 14px;">{{ r.badge }}</span>
+      <h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(42px, 5.4vw, 72px); line-height: 0.98; letter-spacing: -0.015em;">{{ r.headline }}</h1>
+      <div style="display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 29px; max-width: 58ch;">
+        <sc-for list="{{ r.lines }}" as="ln" hint-placeholder-count="2"><p style="margin: 0;">{{ ln.t }}</p></sc-for>
+      </div>
+      <sc-if value="{{ r.hasPlace }}" hint-placeholder-val="{{ false }}">
+        <div style="border-top: 2px solid #2a2320; padding-top: 16px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 16px; align-items: baseline;">
+          <span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 30px; color: #e2673e; line-height: 1;">Also</span>
+          <p style="margin: 0; font-size: 17px; line-height: 27px;">{{ r.placeLine }}</p>
+        </div>
+      </sc-if>
+      <div style="background: #2a2320; color: #f7f2ec; padding: clamp(22px, 3vw, 34px); display: flex; flex-direction: column; gap: 16px;">
+        <span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1;">The only way to know for sure is a short, private conversation.</span>
+        <span style="font-size: 16px; line-height: 26px; color: #d9cec3;">Free. Confidential. No obligation. You share only what you're ready to.</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button type="button" onClick="{{ toForm }}" style="all: unset; cursor: pointer; background: #e2673e; color: #fff; font-weight: 500; font-size: 17px; height: 54px; padding: 0 26px; display: flex; align-items: center;" style-hover="background: #c9542e;">Talk privately with Jessica's team →</button>
+          <a href="tel:6195168166" style="text-decoration: none; border: 1px solid #f7f2ec; color: #f7f2ec; font-weight: 500; font-size: 17px; height: 54px; padding: 0 22px; display: flex; align-items: center; box-sizing: border-box;" style-hover="background: #f7f2ec; color: #2a2320;">Call 619-516-8166</a>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; font-size: 15px; color: #6f625a;">
+        <button type="button" onClick="{{ back }}" style="all: unset; cursor: pointer;" style-hover="color: #e2673e;">← Change an answer</button>
+        <button type="button" onClick="{{ toSupport }}" style="all: unset; cursor: pointer; color: #c9542e; font-weight: 500;" style-hover="color: #2a2320;">Not ready to talk? Free self-care →</button>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 20px; color: #6f625a; border-top: 1px solid #e2d8cd; padding-top: 14px;">General information, not legal advice. Deadlines depend on details only a conversation can sort out. Reading this page does not create an attorney-client relationship.</p>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isForm }}" hint-placeholder-val="{{ false }}">
+    <section style="background: #fff; border: 1px solid #e2d8cd; padding: clamp(22px, 3.4vw, 40px); display: flex; flex-direction: column; gap: 22px; box-shadow: 0 18px 40px -28px rgba(42,35,32,0.35);">
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-size: 13px; letter-spacing: 0.2em; color: #c9542e; font-weight: 600;">PRIVATE · READ ONLY BY THE LEGAL TEAM</span>
+        <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.02;">How can we reach you safely?</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 26px; color: #6f625a;">A first name or initials is enough. Your answers above come with this message, so you won't have to repeat them.</p>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 500;">First name or initials
+        <input value="{{ name }}" onChange="{{ setName }}" placeholder="e.g. M." style="height: 52px; padding: 0 16px; border: 1px solid #d6cabe; background: #fbf8f4; font-size: 17px; color: #2a2320; outline: none;" style-focus="border-color: #e2673e; background: #fff;">
+      </label>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-size: 15px; font-weight: 500;">Safest way to reach you</span>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px;">
+          <sc-for list="{{ methods }}" as="m" hint-placeholder-count="3">
+            <button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="all: unset; box-sizing: border-box; cursor: pointer; height: 48px; display: flex; align-items: center; justify-content: center; border: 1px solid {{ m.border }}; background: {{ m.bg }}; color: {{ m.color }}; font-size: 16px; font-weight: 500; transition: all 0.2s ease;">{{ m.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 500;">{{ contactLabel }}
+        <input value="{{ contact }}" onChange="{{ setContact }}" placeholder="{{ contactPh }}" style="height: 52px; padding: 0 16px; border: 1px solid #d6cabe; background: #fbf8f4; font-size: 17px; color: #2a2320; outline: none;" style-focus="border-color: #e2673e; background: #fff;">
+      </label>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-size: 15px; font-weight: 500;">Best time</span>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px;">
+          <sc-for list="{{ times }}" as="t" hint-placeholder-count="4">
+            <button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="all: unset; box-sizing: border-box; cursor: pointer; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid {{ t.border }}; background: {{ t.bg }}; color: {{ t.color }}; font-size: 15px; transition: all 0.2s ease;">{{ t.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <button type="button" onClick="{{ toggleVm }}" aria-pressed="{{ vmOn }}" style="all: unset; cursor: pointer; display: flex; gap: 12px; align-items: center; font-size: 15px; line-height: 22px;">
+        <span style="width: 22px; height: 22px; flex-shrink: 0; border: 1px solid #2a2320; background: {{ vmBg }}; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px;">{{ vmMark }}</span>
+        It's safe to leave a message that says "Jessica's office"
+      </button>
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 500;">Anything you'd like us to know <span style="font-weight: 400; color: #6f625a;">(optional)</span>
+        <textarea value="{{ note }}" onChange="{{ setNote }}" rows="3" style="padding: 14px 16px; border: 1px solid #d6cabe; background: #fbf8f4; font-size: 16px; line-height: 24px; color: #2a2320; outline: none; resize: vertical;" style-focus="border-color: #e2673e; background: #fff;"></textarea>
+      </label>
+      <p style="margin: 0; font-size: 14px; line-height: 22px; color: #54473f; background: #f7f2ec; padding: 14px 16px;">We never share what you send. No marketing, no texts you didn't ask for. Sending this does not commit you to anything.</p>
+      <button type="button" onClick="{{ submit }}" disabled="{{ cantSubmit }}" style="all: unset; box-sizing: border-box; cursor: pointer; height: 58px; padding: 0 26px; background: {{ submitBg }}; color: #fff; font-weight: 500; font-size: 18px; display: flex; align-items: center; justify-content: space-between; transition: background 0.2s ease;">Send privately <span aria-hidden="true">→</span></button>
+      <button type="button" onClick="{{ back }}" style="all: unset; cursor: pointer; align-self: flex-start; font-size: 15px; color: #6f625a;" style-hover="color: #e2673e;">← Back to my answer</button>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+    <section style="display: flex; flex-direction: column; gap: 24px;">
+      <span style="font-size: 13px; letter-spacing: 0.2em; color: #c9542e; font-weight: 600;">RECEIVED</span>
+      <h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(42px, 5.4vw, 72px); line-height: 0.98;">Thank you, {{ nameShown }}. You did something brave.</h1>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 24px;">
+        <sc-for list="{{ nextSteps }}" as="n" hint-placeholder-count="3">
+          <div style="border-top: 2px solid #2a2320; padding-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+            <span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 30px; color: #e2673e; line-height: 1;">{{ n.num }}</span>
+            <span style="font-size: 16px; line-height: 26px;">{{ n.t }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <a href="Heal%20and%20Learn.dc.html#self-care" style="align-self: flex-start; text-decoration: none; border: 1px solid #e2673e; color: #c9542e; border-radius: 99px; height: 48px; padding: 0 22px; display: flex; align-items: center; font-weight: 500;" style-hover="background: #e2673e; color: #fff;">While you wait: a 3-minute grounding video →</a>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isSupport }}" hint-placeholder-val="{{ false }}">
+    <section style="display: flex; flex-direction: column; gap: 24px;">
+      <span style="font-size: 13px; letter-spacing: 0.2em; color: #c9542e; font-weight: 600;">FREE · WITH SIRONA HEALING CENTER</span>
+      <h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(42px, 5.4vw, 72px); line-height: 0.98;">Support, at your own pace.</h1>
+      <p style="margin: 0; font-size: 18px; line-height: 29px; max-width: 56ch;">There is no right time and no wrong way to heal. Start here, and come back whenever you need to.</p>
+      <div style="background: #fff; border: 1px solid #e2d8cd; padding: clamp(22px, 3vw, 34px); display: flex; flex-direction: column; gap: 14px; box-shadow: 0 18px 40px -28px rgba(42,35,32,0.35);">
+        <span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(28px, 3vw, 38px); line-height: 1.05;">30 days of grounding</span>
+        <span style="font-size: 16px; line-height: 26px; color: #54473f;">One small practice a day, from Jessica and the Sirona team. Sent from a neutral name, so it's safe in a shared inbox. Day 7 covers your rights, quietly.</span>
+        <sc-if value="{{ guideOpen }}" hint-placeholder-val="{{ true }}">
+          <div style="display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px;">
+            <input value="{{ email }}" onChange="{{ setEmail }}" type="email" placeholder="Email address" aria-label="Email address" style="height: 52px; padding: 0 16px; border: 1px solid #d6cabe; background: #fbf8f4; font-size: 17px; color: #2a2320; outline: none; min-width: 0;" style-focus="border-color: #e2673e; background: #fff;">
+            <button type="button" onClick="{{ joinGuide }}" style="all: unset; cursor: pointer; background: #e2673e; color: #fff; font-weight: 500; font-size: 16px; height: 52px; padding: 0 22px; display: flex; align-items: center;" style-hover="background: #c9542e;">Send it</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ guideDone }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 17px; font-weight: 500; color: #2a2320;">You're in. Day 1 arrives within the hour. Unsubscribe anytime.</span>
+        </sc-if>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1px; background: #d6cabe; border: 1px solid #d6cabe;">
+        <a href="Heal%20and%20Learn.dc.html#self-care" style="background: #f7f2ec; padding: 22px; text-decoration: none; display: flex; flex-direction: column; gap: 6px;" style-hover="background: #fff;"><span style="font-weight: 600; font-size: 17px;">Self-care videos</span><span style="font-size: 15px; line-height: 23px; color: #6f625a;">Breathing, grounding, sleep, sound healing</span></a>
+        <a href="tel:988" style="background: #f7f2ec; padding: 22px; text-decoration: none; display: flex; flex-direction: column; gap: 6px;" style-hover="background: #fff;"><span style="font-weight: 600; font-size: 17px;">Talk to someone tonight</span><span style="font-size: 15px; line-height: 23px; color: #6f625a;">988 crisis line · 800-656-4673</span></a>
+      </div>
+      <div style="border-top: 2px solid #2a2320; padding-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;">
+        <span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; line-height: 1.25;">Whenever you want to know your options, it takes a minute.</span>
+        <button type="button" onClick="{{ switchToCheck }}" style="all: unset; cursor: pointer; border: 1px solid #2a2320; height: 48px; padding: 0 22px; display: flex; align-items: center; font-weight: 500;" style-hover="background: #2a2320; color: #f7f2ec;">Check my options →</button>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isInfo }}" hint-placeholder-val="{{ false }}">
+    <section style="display: flex; flex-direction: column; gap: 24px;">
+      <span style="font-size: 13px; letter-spacing: 0.2em; color: #c9542e; font-weight: 600;">QUESTIONS ANSWERED</span>
+      <h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(42px, 5.4vw, 72px); line-height: 0.98;">Answers, without the pressure.</h1>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1px; background: #d6cabe; border: 1px solid #d6cabe;">
+        <a href="Heal%20and%20Learn.dc.html#faq" style="background: #f7f2ec; padding: 22px; text-decoration: none; display: flex; flex-direction: column; gap: 6px;" style-hover="background: #fff;"><span style="font-weight: 600; font-size: 17px;">Common questions</span><span style="font-size: 15px; line-height: 23px; color: #6f625a;">Cost, privacy, how a case works</span></a>
+        <a href="Heal%20and%20Learn.dc.html#rights" style="background: #f7f2ec; padding: 22px; text-decoration: none; display: flex; flex-direction: column; gap: 6px;" style-hover="background: #fff;"><span style="font-weight: 600; font-size: 17px;">Know your rights</span><span style="font-size: 15px; line-height: 23px; color: #6f625a;">Civil vs criminal, deadlines</span></a>
+        <a href="Articles.dc.html" style="background: #f7f2ec; padding: 22px; text-decoration: none; display: flex; flex-direction: column; gap: 6px;" style-hover="background: #fff;"><span style="font-weight: 600; font-size: 17px;">Articles</span><span style="font-size: 15px; line-height: 23px; color: #6f625a;">Guides by situation</span></a>
+      </div>
+      <div style="background: #fff; border: 1px solid #e2d8cd; padding: clamp(22px, 3vw, 34px); display: flex; flex-direction: column; gap: 14px; box-shadow: 0 18px 40px -28px rgba(42,35,32,0.35);">
+        <span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(28px, 3vw, 38px); line-height: 1.05;">Ask a quick question</span>
+        <sc-if value="{{ askOpen }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <textarea value="{{ question }}" onChange="{{ setQuestion }}" rows="3" placeholder="Your question" aria-label="Your question" style="padding: 14px 16px; border: 1px solid #d6cabe; background: #fbf8f4; font-size: 16px; line-height: 24px; color: #2a2320; outline: none; resize: vertical;" style-focus="border-color: #e2673e; background: #fff;"></textarea>
+            <input value="{{ email }}" onChange="{{ setEmail }}" type="email" placeholder="Email for the answer" aria-label="Email" style="height: 52px; padding: 0 16px; border: 1px solid #d6cabe; background: #fbf8f4; font-size: 17px; color: #2a2320; outline: none;" style-focus="border-color: #e2673e; background: #fff;">
+            <button type="button" onClick="{{ toggleAbout }}" aria-pressed="{{ aboutOn }}" style="all: unset; cursor: pointer; display: flex; gap: 12px; align-items: center; font-size: 15px; line-height: 22px;">
+              <span style="width: 22px; height: 22px; flex-shrink: 0; border: 1px solid #2a2320; background: {{ aboutBg }}; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px;">{{ aboutMark }}</span>
+              This is about something that happened to me or someone I love
+            </button>
+            <button type="button" onClick="{{ sendQuestion }}" style="all: unset; cursor: pointer; align-self: flex-start; background: #e2673e; color: #fff; font-weight: 500; font-size: 16px; height: 52px; padding: 0 24px; display: flex; align-items: center;" style-hover="background: #c9542e;">Send question</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ askDone }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 17px; line-height: 27px;">{{ askDoneText }}</span>
+        </sc-if>
+      </div>
+      <div style="border-top: 2px solid #2a2320; padding-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;">
+        <span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; line-height: 1.25;">If this is about something that happened, check your options.</span>
+        <button type="button" onClick="{{ switchToCheck }}" style="all: unset; cursor: pointer; border: 1px solid #2a2320; height: 48px; padding: 0 22px; display: flex; align-items: center; font-weight: 500;" style-hover="background: #2a2320; color: #f7f2ec;">Check my options →</button>
+      </div>
+    </section>
+  </sc-if>
+</div>
+
+<sc-if value="{{ demo }}" hint-placeholder-val="{{ false }}">
+  <aside style="position: sticky; top: 84px; background: #1f1a17; color: #f7f2ec; padding: 24px; display: flex; flex-direction: column; gap: 20px; font-size: 14px; line-height: 21px;">
+    <div style="display: flex; flex-direction: column; gap: 4px;">
+      <span style="font-size: 11px; letter-spacing: 0.2em; color: #f29a78; font-weight: 600;">BEHIND THE SCENES · FOR JESSICA</span>
+      <span style="color: #bfb2a6;">Visitors never see this panel.</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <sc-for list="{{ lanes }}" as="l" hint-placeholder-count="4">
+        <div style="display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; align-items: center; padding: 10px 12px; border: 1px solid {{ l.border }}; background: {{ l.bg }}; transition: all 0.3s ease;">
+          <span style="display: flex; flex-direction: column;"><span style="font-weight: 600; color: {{ l.color }};">{{ l.name }}</span><span style="font-size: 12px; color: #bfb2a6;">{{ l.route }}</span></span>
+          <span style="font-size: 11px; letter-spacing: 0.1em; color: {{ l.color }};">{{ l.tag }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="border-top: 1px solid #54473f; padding-top: 16px; display: flex; flex-direction: column; gap: 6px;">
+      <span style="font-size: 11px; letter-spacing: 0.2em; color: #bfb2a6;">WHAT THIS STEP DOES</span>
+      <span style="font-size: 15px; line-height: 23px;">{{ explain }}</span>
+    </div>
+    <div style="border-top: 1px solid #54473f; padding-top: 16px; display: flex; flex-direction: column; gap: 10px;">
+      <span style="font-size: 11px; letter-spacing: 0.2em; color: #bfb2a6;">LEAD PROFILE SO FAR</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="2">
+          <span style="border: 1px solid #54473f; padding: 4px 10px; font-size: 12px;">{{ c.t }}</span>
+        </sc-for>
+      </div>
+      <span style="font-weight: 600; color: #f29a78;">{{ captured }}</span>
+      <span style="color: #d9cec3;">{{ followUp }}</span>
+    </div>
+  </aside>
+</sc-if>
+</main>
+
+<footer style="background: #1f1a17; color: #bfb2a6; font-size: 14px; line-height: 22px;">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 40px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px;">
+    <span><a href="tel:988" style="color: #f7f2ec; font-weight: 600; text-decoration: none;">988</a> · <a href="tel:18006564673" style="color: #f7f2ec; font-weight: 600; text-decoration: none;">800-656-4673</a> · <a href="tel:911" style="color: #f7f2ec; font-weight: 600; text-decoration: none;">911</a></span>
+    <span>Jessica Pride · Survivor Lawyer · <a href="tel:6195168166" style="color: #f7f2ec; text-decoration: none;">619-516-8166</a> · <a href="Survivor%20Lawyer%20Home%20v2.dc.html" style="color: #f7f2ec;">Full website</a></span>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showLogic&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Demo&quot;}}">
+const PLACES = [
+  ['school', 'School or sports', 'the school or program', 'a school or sports program'],
+  ['faith', 'Church or faith group', 'the church or religious organization', 'a church or faith community'],
+  ['medical', 'Doctor or care facility', 'the medical provider or facility', 'a medical office or care facility'],
+  ['travel', 'Rideshare, Airbnb or travel', 'the rideshare or travel company', 'a rideshare, Airbnb or travel booking'],
+  ['hotel', 'Hotel', 'the hotel and its owners', 'a hotel'],
+  ['work', 'Workplace', 'the employer', 'work'],
+  ['custody', 'Prison, jail or detention', 'the facility or agency', 'a prison, jail or detention center'],
+  ['home', 'Home or family', null],
+  ['other', 'Somewhere else', null],
+];
+const PATH_STEPS = ['safe', 'age', 'when', 'where', 'state'];
+const LANES = [
+  ['me', 'Survivor', 'Intake queue · Survivor Advocate', 'CASE'],
+  ['loved', 'Loved one', 'Intake queue · family call', 'CASE'],
+  ['support', 'Self-care seeker', 'Healing guide · 30-day nurture', 'NURTURE'],
+  ['question', 'Question', 'FAQ inbox · reply in 2 days', 'INQUIRY'],
+];
+class Component extends DCLogic {
+  state = { path: null, step: 'start', hist: [], a: {}, name: '', contact: '', method: 'text', time: 'Anytime', vm: false, note: '', email: '', guideDone: false, question: '', about: false, askDone: false, danger: false, urlDemo: false };
+  componentDidMount() {
+    this.onKey = e => { if (e.key === 'Escape') this.exit(); };
+    window.addEventListener('keydown', this.onKey);
+    const p = new URLSearchParams(window.location.search);
+    if (p.get('demo') === '1') this.setState({ urlDemo: true });
+    this.onR = () => this.setState({ wide: window.innerWidth >= 980 });
+    this.onR(); window.addEventListener('resize', this.onR);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); window.removeEventListener('resize', this.onR); }
+  exit() { window.location.replace('https://www.google.com/search?q=weather'); }
+  go(step, extra) { this.setState(s => ({ hist: [...s.hist, s.step], step, ...(extra || {}) })); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  back() { this.setState(s => { const h = s.hist.slice(); const prev = h.pop() || 'start'; return { hist: h, step: prev, path: prev === 'start' ? null : s.path }; }); }
+  answer(key, val) {
+    const a = { ...this.state.a, [key]: val };
+    const extra = { a };
+    if (key === 'safe' && val === 'no') extra.danger = true;
+    const i = PATH_STEPS.indexOf(key);
+    this.go(i < PATH_STEPS.length - 1 ? PATH_STEPS[i + 1] : 'result', extra);
+  }
+  question(step, loved) {
+    const they = loved;
+    const opt = (label, sub, val) => ({ label, sub: sub || '', pick: () => this.answer(step, val) });
+    const one = 'minmax(0,1fr)', two = 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))';
+    if (step === 'start') return { title: 'What brings you here today?', sub: 'Choose whatever fits best. You can change your mind anytime.', cols: two, options: [
+      { label: 'Something happened to me', sub: 'I want to know if I still have options', pick: () => this.go('safe', { path: 'me' }) },
+      { label: 'Something happened to someone I love', sub: 'I want to help them', pick: () => this.go('safe', { path: 'loved' }) },
+      { label: 'I\u2019m looking for support', sub: 'Not legal help right now', pick: () => this.go('support', { path: 'support' }) },
+      { label: 'I have a question', sub: 'About the law, cost or how this works', pick: () => this.go('info', { path: 'question' }) },
+    ] };
+    if (step === 'safe') return { title: they ? 'Is the person you love safe right now?' : 'Are you safe right now?', sub: 'If anyone is in danger, call 911. We\u2019ll keep going either way.', cols: one, options: [opt('Yes', '', 'yes'), opt('I\u2019m not sure', '', 'unsure'), opt('No', 'We\u2019ll show emergency numbers at the top', 'no')] };
+    if (step === 'age') return { title: they ? 'How old were they when it happened?' : 'How old were you when it happened?', sub: 'California gives more time to people who were children.', cols: one, options: [opt('Under 18', '', 'minor'), opt('18 or older', '', 'adult'), opt('Not sure, or it happened over years', '', 'unsure')] };
+    if (step === 'when') return { title: 'When did it last happen?', sub: 'A rough answer is fine.', cols: one, options: [opt('It\u2019s still happening', '', 'ongoing'), opt('Within the last 3 years', '', 'recent'), opt('3 to 10 years ago', '', 'mid'), opt('More than 10 years ago', '', 'old')] };
+    if (step === 'where') return { title: 'Where did it happen?', sub: 'Choose the closest. This helps us see who else may be responsible.', cols: two, options: PLACES.map(p => opt(p[1], '', p[0])) };
+    if (step === 'state') return { title: 'Which state did it happen in?', sub: 'Jessica helps survivors nationwide.', cols: one, options: [opt('California', '', 'ca'), opt('Another state', '', 'other')] };
+    return { title: '', sub: '', cols: one, options: [] };
+  }
+  result() {
+    const { age, when, where, state } = this.state.a;
+    const loved = this.state.path === 'loved';
+    const you = loved ? 'they' : 'you', your = loved ? 'their' : 'your';
+    let tier = 'strong', lines = [];
+    if (age === 'minor') lines.push(`California gives childhood survivors far more time than most people realize, often until age 40 or later, and for abuse since 2024 there is no deadline at all.`);
+    else if (age === 'adult' && (when === 'ongoing' || when === 'recent' || when === 'mid')) lines.push(`Adult survivors in California generally have 10 years from the last incident, or 3 years from when ${you} discovered the harm, whichever is later.`);
+    else { tier = 'maybe'; lines.push(`Even after many years, there are exceptions, including when an institution covered it up or when the harm was understood later.`); }
+    if (state === 'other') { tier = 'maybe'; lines.push(`Every state's rules are different. Jessica works with survivors nationwide, alongside local co-counsel where needed.`); }
+    if (when === 'ongoing') lines.push(`Because it is still happening, safety comes first. We can talk about protective steps alongside ${your} options.`);
+    const place = PLACES.find(p => p[0] === where);
+    const strong = tier === 'strong';
+    return {
+      badge: strong ? 'LIKELY STILL TIME' : 'THERE MAY STILL BE A PATH',
+      badgeBg: strong ? '#2f6b4f' : '#c9542e',
+      headline: strong ? (loved ? 'It\u2019s very likely not too late for them.' : 'It\u2019s very likely not too late.') : 'It may not be too late. Let\u2019s look together.',
+      lines: lines.map(t => ({ t })),
+      hasPlace: !!(place && place[2]),
+      placeLine: place && place[2] ? `Because it happened at ${place[3]}, ${place[2]} may also be responsible for letting it happen. Those cases often have different rules and more paths.` : '',
+      tier,
+    };
+  }
+  renderVals() {
+    const st = this.state, loved = st.path === 'loved';
+    const isQ = st.step === 'start' || PATH_STEPS.includes(st.step);
+    const idx = PATH_STEPS.indexOf(st.step);
+    const r = this.result();
+    const pick = (k, v) => () => this.setState({ [k]: v });
+    const segBtn = (on) => ({ border: on ? '#e2673e' : '#d6cabe', bg: on ? '#e2673e' : '#fbf8f4', color: on ? '#fff' : '#2a2320' });
+    const canSend = st.name.trim() && st.contact.trim();
+    const demo = (this.props.showLogic ?? false) || st.urlDemo;
+    const laneKey = st.path === 'question' && st.about ? 'me' : st.path;
+    const a = st.a, place = PLACES.find(p => p[0] === a.where);
+    const chips = [];
+    if (st.path) chips.push({ t: LANES.find(l => l[0] === st.path)[1] });
+    if (a.safe === 'no') chips.push({ t: 'Safety concern' });
+    if (a.age) chips.push({ t: { minor: 'Minor at the time', adult: 'Adult at the time', unsure: 'Age unclear' }[a.age] });
+    if (a.when) chips.push({ t: { ongoing: 'Ongoing', recent: '< 3 years', mid: '3\u201310 years', old: '10+ years' }[a.when] });
+    if (place) chips.push({ t: place[1] });
+    if (a.state) chips.push({ t: a.state === 'ca' ? 'California' : 'Out of state' });
+    if (st.about) chips.push({ t: 'Upgraded to intake' });
+    const isCase = st.path === 'me' || st.path === 'loved';
+    const inst = place && place[2];
+    const priority = isCase && st.step !== 'start' && (r.tier === 'strong' && inst ? 'High priority' : r.tier === 'strong' ? 'Priority' : 'Attorney review');
+    const explains = {
+      start: 'Sorts every visitor into one of four lanes before asking anything sensitive. Nobody is turned away; each lane gets the right next step.',
+      safe: 'Safety first. A "No" pins emergency numbers to the top of every screen and flags the lead for same-day outreach.',
+      age: 'Childhood cases have the longest deadlines in California, so this is the strongest signal of a viable case.',
+      when: 'Sets the deadline bucket. Recent and ongoing cases jump the queue.',
+      where: 'Institution cases (schools, churches, facilities, hotels) are the firm\u2019s core: a responsible organization means a stronger, larger case.',
+      state: 'Out-of-state leads go to attorney review for co-counsel, instead of being declined.',
+      result: 'Never says "too late." Every result ends in the same private conversation, with a soft exit to self-care so nobody leaves empty-handed.',
+      form: 'Only first name and one safe contact method. Every answer above travels with the message, so the Survivor Advocate calls already prepared.',
+      done: 'Clear next steps reduce no-shows. The lead lands in the intake queue tagged with its priority.',
+      support: 'Self-care seekers never see an intake form. Their email joins a 30-day guide; Day 7 explains rights, and a monthly note from Jessica invites them back.',
+      info: 'Questions go to an inbox, not intake. One checkbox ("this happened to me") upgrades the person to a case lead automatically.',
+    };
+    const captured = isCase ? (st.step === 'done' ? `Captured: intake lead \u00b7 ${priority}` : `Will capture: intake lead${priority ? ' \u00b7 ' + priority : ''}`)
+      : st.path === 'support' ? (st.guideDone ? 'Captured: email \u00b7 healing guide list' : 'Will capture: email \u00b7 healing guide list')
+      : st.path === 'question' ? (st.askDone ? (st.about ? 'Captured: intake lead from a question' : 'Captured: email \u00b7 inquiry') : 'Will capture: email + question')
+      : 'Nothing captured yet';
+    const followUp = isCase ? 'Follow-up: Survivor Advocate reaches out within 1 business day, by the method and time they chose.'
+      : st.path === 'support' ? 'Follow-up: 30 daily practices \u2192 Day 7 rights \u2192 monthly note from Jessica \u2192 "Check my options."'
+      : st.path === 'question' ? (st.about ? 'Follow-up: routed to the Survivor Advocate as a case lead.' : 'Follow-up: answer by email in 2 days, with a link back to this check.')
+      : 'Follow-up: depends on the lane they choose.';
+    const contactLabel = st.method === 'email' ? 'Email' : 'Phone number';
+    return {
+      quickExit: () => this.exit(),
+      showDanger: st.danger,
+      gridCols: demo && st.wide ? 'minmax(0,1fr) 340px' : 'minmax(0,1fr)',
+      isStart: st.step === 'start', isQuestion: isQ, isResult: st.step === 'result', isForm: st.step === 'form', isDone: st.step === 'done', isSupport: st.step === 'support', isInfo: st.step === 'info',
+      showProgress: idx >= 0, stepNum: idx + 1, stepTotal: PATH_STEPS.length, progress: ((idx + 1) / PATH_STEPS.length * 100) + '%',
+      q: this.question(st.step, loved), canBack: st.step !== 'start', back: () => this.back(),
+      r, toForm: () => this.go('form'), toSupport: () => this.go('support', { path: 'support' }),
+      name: st.name, setName: e => this.setState({ name: e.target.value }),
+      contact: st.contact, setContact: e => this.setState({ contact: e.target.value }),
+      contactLabel, contactPh: st.method === 'email' ? 'you@example.com' : '(619) 555-0100',
+      methods: [['call', 'Call'], ['text', 'Text'], ['email', 'Email']].map(([k, label]) => ({ label, on: st.method === k, pick: pick('method', k), ...segBtn(st.method === k) })),
+      times: ['Anytime', 'Mornings', 'Afternoons', 'Evenings'].map(label => ({ label, on: st.time === label, pick: pick('time', label), ...segBtn(st.time === label) })),
+      vmOn: st.vm, toggleVm: () => this.setState(s => ({ vm: !s.vm })), vmBg: st.vm ? '#2a2320' : '#fff', vmMark: st.vm ? '\u2713' : '',
+      note: st.note, setNote: e => this.setState({ note: e.target.value }),
+      cantSubmit: !canSend, submitBg: canSend ? '#e2673e' : '#cdbfb2',
+      submit: () => { if (canSend) this.go('done'); },
+      nameShown: st.name.trim().replace(/\.+$/, '') || 'friend',
+      nextSteps: [
+        `Our Survivor Advocate will ${st.method === 'email' ? 'email' : st.method === 'call' ? 'call' : 'text'} you within 1 business day${st.time !== 'Anytime' ? ', in the ' + st.time.toLowerCase() : ''}.`,
+        st.vm ? 'If we leave a message, it will only say "Jessica\u2019s office."' : 'We won\u2019t leave a message. If you miss us, we\u2019ll try again.',
+        'Nothing is filed and nothing is shared without your yes.',
+      ].map((t, i) => ({ num: '0' + (i + 1), t })),
+      email: st.email, setEmail: e => this.setState({ email: e.target.value }),
+      guideOpen: !st.guideDone, guideDone: st.guideDone, joinGuide: () => { if (st.email.includes('@')) this.setState({ guideDone: true }); },
+      question: st.question, setQuestion: e => this.setState({ question: e.target.value }),
+      aboutOn: st.about, toggleAbout: () => this.setState(s => ({ about: !s.about })), aboutBg: st.about ? '#2a2320' : '#fff', aboutMark: st.about ? '\u2713' : '',
+      askOpen: !st.askDone, askDone: st.askDone,
+      sendQuestion: () => { if (st.email.includes('@') && st.question.trim()) this.setState({ askDone: true }); },
+      askDoneText: st.about ? 'Thank you. Because this is about something that happened, our Survivor Advocate will reply personally within 1 business day.' : 'Thank you. A team member will reply by email within 2 business days.',
+      switchToCheck: () => this.setState({ hist: ['start'], step: 'safe', path: 'me' }),
+      demo,
+      lanes: LANES.map(([k, name, route, tag]) => { const on = laneKey === k; return { name, route, tag, border: on ? '#e2673e' : '#3a322d', bg: on ? 'rgba(226,103,62,0.14)' : 'transparent', color: on ? '#f29a78' : '#f7f2ec' }; }),
+      explain: explains[st.step] || '',
+      chips, captured, followUp,
+    };
+  }
+}
+</script>
+</body>
+</html>

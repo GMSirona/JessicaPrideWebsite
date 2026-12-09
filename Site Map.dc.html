@@ -87,7 +87,7 @@ class Component extends DCLogic {
         sec('Reach Out', R, [['Private form', R], ['Call or text', 'tel:6195168166'], ['Safe browsing', R], ['Español', 'Espanol.dc.html']]),
         sec('Attorneys', A, [['Co-counsel', A], ['Referral form', A]]),
       ],
-      funnels: [['01', 'Am I too late?', 'too-late'], ['02', 'Ad landings', 'ads'], ['03', 'Prison survivors', 'prison'], ['04', 'Link-in-bio', 'links'], ['05', 'Healing guide', 'guide'], ['06', 'Someone I love', 'loved-ones'], ['07', 'Thank-you', 'thank-you'], ['08', 'Co-counsel', 'co-counsel'], ['09', 'Spanish landings', 'espanol'], ['10', 'Results', 'results']].map(([num, label, k]) => ({ num, label, href: F(k) })),
+      funnels: [['01', 'Am I too late?', 'too-late'], ['02', 'Ad landings', 'ads'], ['03', 'Prison survivors', 'prison'], ['04', 'Link-in-bio', 'links'], ['05', 'Healing guide', 'guide'], ['06', 'Someone I love', 'loved-ones'], ['07', 'Thank-you', 'thank-you'], ['08', 'Co-counsel', 'co-counsel'], ['09', 'Spanish landings', 'espanol'], ['10', 'Results', 'results']].map(([num, label, k]) => ({ num, label, href: k === 'too-late' ? 'Am%20I%20Too%20Late.dc.html' : F(k) })),
     };
   }
 }

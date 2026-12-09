@@ -106,7 +106,7 @@ class Component extends DCLogic {
     const f = list.find(x => x.key === this.state.id) || list[0];
     return {
       f,
-      others: list.filter(x => x.key !== f.key).map(x => ({ num: x.num, title: x.name, href: 'Get%20Started.dc.html?f=' + x.key })),
+      others: list.filter(x => x.key !== f.key).map(x => ({ num: x.num, title: x.name, href: x.key === 'too-late' ? 'Am%20I%20Too%20Late.dc.html' : 'Get%20Started.dc.html?f=' + x.key })),
     };
   }
 }
