@@ -292,6 +292,7 @@ class Component extends DCLogic {
     window.addEventListener('keydown', this.onKey);
     const p = new URLSearchParams(window.location.search);
     if (p.get('demo') === '1') this.setState({ urlDemo: true });
+    const src = p.get('utm_source'); if (src) this.setState({ source: src, campaign: p.get('utm_campaign') || '' });
     this.onR = () => this.setState({ wide: window.innerWidth >= 980 });
     this.onR(); window.addEventListener('resize', this.onR);
   }
@@ -357,6 +358,7 @@ class Component extends DCLogic {
     const laneKey = st.path === 'question' && st.about ? 'me' : st.path;
     const a = st.a, place = PLACES.find(p => p[0] === a.where);
     const chips = [];
+    chips.push({ t: 'Source: ' + (st.source ? st.source.charAt(0).toUpperCase() + st.source.slice(1) : 'Direct') + (st.campaign ? ' · ' + st.campaign : '') });
     if (st.path) chips.push({ t: LANES.find(l => l[0] === st.path)[1] });
     if (a.safe === 'no') chips.push({ t: 'Safety concern' });
     if (a.age) chips.push({ t: { minor: 'Minor at the time', adult: 'Adult at the time', unsure: 'Age unclear' }[a.age] });
